@@ -11,6 +11,10 @@
 ![Tailwind](https://img.shields.io/badge/Tailwind_v4-06b6d4?logo=tailwindcss&logoColor=fff)
 ![Tests](https://img.shields.io/badge/tests-22_passing-22c55e)
 
+### [🚀 Live demo: taskflow-app-yb08.onrender.com](https://taskflow-app-yb08.onrender.com)
+
+<sub>Hosted on Render's free tier, so the first visit after a quiet spell can take ~30–60 s to wake up.</sub>
+
 ![TaskFlow landing page](docs/screenshots/hero.jpg)
 
 </div>
@@ -92,7 +96,14 @@ Open Supabase Studio at http://127.0.0.1:54323 to browse the data. Local sign-up
 Create a project, run both files in `supabase/migrations/` in the SQL editor, put its URL and publishable key in `.env.local`, and add `http://localhost:3000/auth/confirm` under *Authentication → URL Configuration*.
 
 ## Deploy
-Push to GitHub, import the repo in [Vercel](https://vercel.com), set the two `NEXT_PUBLIC_SUPABASE_*` env vars, and add `https://<your-domain>/auth/confirm` to Supabase's redirect URLs.
+The live demo runs on **[Render](https://render.com)** (Node web service) with a **Supabase cloud** project:
+
+1. **Supabase:** create a project and run both files in `supabase/migrations/` in the SQL editor.
+2. **Render:** New → Web Service from this repo. Build: `npm ci && npm run build`, Start: `npm start`.
+3. **Env vars:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (the publishable key only, never the secret key) and `NODE_VERSION=24`. These are baked in at build time, so redeploy after changing them.
+4. **Supabase → Authentication → URL Configuration:** set the Site URL to the Render URL and add `<render-url>/auth/confirm` to the redirect URLs.
+
+Render redeploys automatically on every push to `main`. Vercel works the same way.
 
 ## Local demo accounts
 Created against the **local** Supabase stack only (`npx supabase start`); they don't exist anywhere else.
